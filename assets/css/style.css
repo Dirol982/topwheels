@@ -349,13 +349,13 @@ legend { padding: 0; margin-bottom: 12px; }
 @media (max-width: 860px) {
   .dock {
     position: fixed; z-index: 55; left: 0; right: 0; bottom: 0;
-    display: grid; grid-template-columns: 1fr 1.6fr; gap: 6px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 6px;
     padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
   }
-  .dock a { display: grid; place-items: center; min-height: 52px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .dock a { display: grid; place-items: center; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 8px; overflow-wrap: anywhere; text-align: center; min-height: 52px; text-decoration: none; font-weight: 600; font-size: .95rem; }
   .dock__call { border: 1px solid var(--line-hi); }
   .dock__book { background: var(--accent); color: var(--on-accent); }
 }
@@ -381,3 +381,6 @@ legend { padding: 0; margin-bottom: 12px; }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
 img { -webkit-user-drag: none; user-drag: none; pointer-events: auto; }
+
+/* Prevent horizontal page drift on narrow in-app mobile browsers. */
+@media (max-width: 860px) { html, body { max-width: 100%; overflow-x: clip; } .dock { box-sizing: border-box; width: 100%; max-width: 100%; } }
